@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>OTEL REZERVASYON SİTESİ</title>
+
+<style>
+body{
+font-family:Arial;
+margin:0;
+background:#f4f4f4;
+}
+
+header{
+background:#6a0dad;
+color:white;
+text-align:center;
+padding:25px;
+}
+
+nav{
+background:#8e44ad;
+padding:12px;
+text-align:center;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin:15px;
+font-weight:bold;
+}
+
+.container{
+width:80%;
+margin:auto;
+padding:20px;
+}
+
+.spa{
+background:white;
+padding:20px;
+border-radius:10px;
+}
+
+footer{
+background:#6a0dad;
+color:white;
+text-align:center;
+padding:15px;
+margin-top:30px;
+}
+</style>
+</head>
+
+<body>
+
+	<header>
+		<img src="logo.png"  alt="Avcı Hotel Logo" style="width:250px;">
+
+		<p style="margin-top:5px; font-size:20px;">Spa Merkezi</p>
+	</header>
+
+<nav>
+	<a href="index.html" style="color: white; margin: 15px; text-decoration: none; font-weight: bold;">Anasayfa</a>
+    <a href="odalar.html" style="color: white; margin: 15px; text-decoration: none; font-weight: bold;">Odalar</a>
+    <a href="rezervasyon.html" style="color: white; margin: 15px; text-decoration: none; font-weight: bold;">Rezervasyon</a>
+    <a href="iletisim.html" style="color: white; margin: 15px; text-decoration: none; font-weight: bold;">İletişim</a>
+	<a href="hakkimizda.html" style="color: white; margin: 15px; text-decoration: none; font-weight: bold;">Tanıtım</a>
+	<a href="galeri.html" style="color: white; margin: 15px; text-decoration: none; font-weight: bold;">Galeri</a>
+	<a href="kampanyalar.html" style="color: white; margin: 15px; text-decoration: none; font-weight: bold;">Kampanyalar</a>
+	<a href="restoran.html" style="color: white; margin: 15px; text-decoration: none; font-weight: bold;">Restoran</a>
+	<a href="spa.html" style="color: white; margin: 15px; text-decoration: none; font-weight: bold;">Spa</a>
+	<a href="yorumlar.html" style="color: white; margin: 15px; text-decoration: none; font-weight: bold;">Yorumlar</a>
+</nav>
+
+<div class="container">
+
+<div class="section">
+
+<h2>Spa ve Wellness Merkezi</h2>
+
+<p>
+Spa merkezimiz profesyonel ekipler eşliğinde hizmet vermektedir.
+Aşağıdan uygun saatleri inceleyebilirsiniz.
+</p>
+
+</div>
+
+<div class="section">
+
+<h2>Hizmetler</h2>
+
+<div class="rooms">
+
+<div class="room-card">
+<h3>Masaj</h3>
+<p>45 Dakika Rahatlatıcı Masaj</p>
+</div>
+
+<div class="room-card">
+<h3>Sauna</h3>
+<p>1 Saat Kullanım</p>
+</div>
+
+<div class="room-card">
+<h3>Türk Hamamı</h3>
+<p>Köpük ve Bakım Hizmeti</p>
+</div>
+
+</div>
+
+</div>
+
+<div class="section">
+
+<h2>Müsait Saatler</h2>
+
+<table border="1"
+style="width:100%; border-collapse:collapse; text-align:center; background:white;">
+
+<tr style="background:#6a0dad; color:white;">
+<th>Saat</th>
+<th>Durum</th>
+</tr>
+
+<tr>
+<td>10:00</td>
+<td style="color:green;">Müsait</td>
+</tr>
+
+<tr>
+<td>12:00</td>
+<td style="color:red;">Dolu</td>
+</tr>
+
+<tr>
+<td>14:00</td>
+<td style="color:green;">Müsait</td>
+</tr>
+
+<tr>
+<td>16:00</td>
+<td style="color:red;">Dolu</td>
+</tr>
+
+<tr>
+<td>18:00</td>
+<td style="color:green;">Müsait</td>
+</tr>
+
+</table>
+
+</div>
+
+<div class="section">
+
+<h2>Spa Randevu Oluştur</h2>
+
+<form id="spaForm">
+
+<label>Ad Soyad</label>
+<input type="text" id="spaAd"
+placeholder="Adınızı giriniz">
+
+<label>Oda Numaranız</label>
+<input type="number" id="odaNo"
+placeholder="Oda numarası">
+
+<label>Hizmet Türü</label>
+
+<select id="spaHizmet">
+<option>Masaj</option>
+<option>Sauna</option>
+<option>Türk Hamamı</option>
+</select>
+
+<label>Randevu Saati</label>
+
+<select id="spaSaat">
+<option>10:00</option>
+<option>12:00</option>
+<option>14:00</option>
+<option>16:00</option>
+<option>18:00</option>
+</select>
+
+<button type="button"
+onclick="spaRandevu()"
+
+style="
+background:#6a0dad;
+color:white;
+border:none;
+padding:15px 25px;
+border-radius:8px;
+cursor:pointer;
+font-size:16px;
+margin-top:15px;">
+
+Spa Randevusu Al
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+<footer>
+<p>© 2026 Avcı Hotel</p>
+</footer>
+<script>
+
+function spaRandevu()
+{
+    const ad =
+    document.getElementById("spaAd").value;
+
+    const oda =
+    document.getElementById("odaNo").value;
+
+    const hizmet =
+    document.getElementById("spaHizmet").value;
+
+    const saat =
+    document.getElementById("spaSaat").value;
+
+    if(ad == "" || oda == "")
+    {
+        alert("Lütfen gerekli alanları doldurun!");
+    }
+
+    else
+    {
+        alert(
+        "Spa randevunuz oluşturuldu!\n\n" +
+
+        "Ad Soyad: " + ad + "\n" +
+
+        "Oda No: " + oda + "\n" +
+
+        "Hizmet: " + hizmet + "\n" +
+
+        "Saat: " + saat
+        );
+
+        document.getElementById("spaForm").reset();
+    }
+}
+
+</script>
+</body>
+</html>

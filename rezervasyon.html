@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OTEL REZERVASYON SİTESİ</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+
+        header {
+            background-color: #6a0dad;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        nav {
+            background-color: #8e44ad;
+            text-align: center;
+            padding: 12px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 15px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #f1c40f;
+        }
+
+        .container {
+            width: 80%;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .section {
+            background-color: white;
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .rooms {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .room-card {
+            background-color: #ecf0f1;
+            padding: 15px;
+            border-radius: 10px;
+            width: 250px;
+            text-align: center;
+            box-shadow: 0 0 8px rgba(0,0,0,0.1);
+        }
+
+        .room-card h3 {
+            color: #6a0dad;
+        }
+
+        form input, form select, form textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        form button {
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        form button:hover {
+            background-color: #219150;
+        }
+
+        footer {
+            background-color: #6a0dad;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 30px;
+        }
+	@media screen and (max-width: 768px)
+{
+    .rooms
+    {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .room-card
+    {
+        width: 90%;
+    }
+
+    .container
+    {
+        width: 95%;
+    }
+
+    nav a
+    {
+        display: block;
+        margin: 10px 0;
+    }
+}
+	</style>
+	
+</head>
+<body>
+
+    <header>
+       <img src="logo.png"  alt="Avcı Hotel Logo" style="width:250px;">
+
+		<p style="margin-top:5px; font-size:20px;">Rezervasyon Sayfası</p>
+    </header>
+
+   <nav style="text-align: center; background: #8e44ad; padding: 12px;">
+    <a href="index.html" style="color: white; margin: 15px; text-decoration: none; font-weight: bold;">Anasayfa</a>
+    <a href="odalar.html" style="color: white; margin: 15px; text-decoration: none; font-weight: bold;">Odalar</a>
+    <a href="rezervasyon.html" style="color: white; margin: 15px; text-decoration: none; font-weight: bold;">Rezervasyon</a>
+    <a href="iletisim.html" style="color: white; margin: 15px; text-decoration: none; font-weight: bold;">İletişim</a>
+	<a href="hakkimizda.html" style="color: white; margin: 15px; text-decoration: none; font-weight: bold;">Tanıtım</a>
+	<a href="galeri.html" style="color: white; margin: 15px; text-decoration: none; font-weight: bold;">Galeri</a>
+	<a href="kampanyalar.html" style="color: white; margin: 15px; text-decoration: none; font-weight: bold;">Kampanyalar</a>
+	<a href="restoran.html" style="color: white; margin: 15px; text-decoration: none; font-weight: bold;">Restoran</a>
+	<a href="spa.html" style="color: white; margin: 15px; text-decoration: none; font-weight: bold;">Spa</a>
+	<a href="yorumlar.html" style="color: white; margin: 15px; text-decoration: none; font-weight: bold;">Yorumlar</a>
+</nav>
+
+<div class="container">
+
+    <div class="container"></div>
+        <div class="section" id="rezervasyon">
+            <h2>Rezervasyon Formu</h2>
+            <form>
+                <label>Ad Soyad:</label>
+                <input type="text" id="adsoyad" placeholder="Adınızı giriniz">
+
+                <label>E-posta:</label>
+                <input type="email" id="email" placeholder="E-posta adresinizi giriniz">
+
+                <label>Telefon:</label>
+                <input type="tel" placeholder="Telefon numaranızı giriniz">
+
+                <label>Giriş Tarihi:</label>
+                <input type="date">
+
+                <label>Çıkış Tarihi:</label>
+                <input type="date">
+
+                <label>Oda Türü:</label>
+                <select>
+                    <option>Standart Oda</option>
+                    <option>Aile Odası</option>
+                    <option>Suit Oda</option>
+                </select>
+
+                <label>Ek Not:</label>
+                <textarea rows="4" placeholder="İsteklerinizi yazabilirsiniz"></textarea>
+                 <p id="basari-mesaji" style="color: green; font-weight: bold; text-align: center; display: none; margin-bottom: 10px;">Rezervasyonunuz başarıyla yapılmıştır</p> 
+                <button id="rezervasyonButon" type="button" onclick="alert('Rezervasyonunuz başarıyla yapılmıştır!'); location.reload();" style="background-color: #27ae60; color: white; border: none; padding: 12px 20px; border-radius: 6px; cursor: pointer; font-size: 16px; width: 100%;">Rezervasyon Yap</button>
+            </form>
+        </div>
+
+    </div>
+	<p id="tarih"></p>
+    <footer>
+        <p>© 2026 Avcı Hotel - Tüm Hakları Saklıdır</p>
+    </footer>
+<script>
+const tarih = new Date();
+
+document.getElementById("tarih").innerHTML =
+"Bugünün tarihi: " + tarih.toLocaleDateString();
+const buton = document.getElementById("rezervasyonButon");
+
+buton.addEventListener("click", function()
+{
+    const ad = document.getElementById("adsoyad").value;
+    const email = document.getElementById("email").value;
+
+    if(ad == "" || email == "")
+    {
+        alert("Lütfen gerekli alanları doldurun!");
+    }
+    else
+    {
+        alert("Rezervasyon başarıyla oluşturuldu!");
+    }
+});
+</script>
+
+
+</body>
+</html>
